@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>समर्थ सेवा समूह संस्थान | Free community service</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12355b;--sun:#f2a007;--rose:#c2255c;--leaf:#2f7d4f;--bg:#fbfcfe;--soft:#eaf1f8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Mukta,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.hi{font-family:'Tiro Devanagari Hindi',serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:#fffffff0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5vw;transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 20px #12355b22}
+.logo{font-size:1.25rem}
+nav{display:flex;gap:22px;font-weight:600}
+nav a:hover{color:var(--rose)}
+#menu{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink)}
+section{padding:80px 5vw}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.3;font-weight:400}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.25;margin-bottom:12px}
+.lead{max-width:60ch;margin-bottom:32px}
+.btn{display:inline-block;background:var(--rose);color:#fff;border:0;border-radius:40px;padding:12px 28px;font:600 1rem Mukta,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;min-height:85vh;background:linear-gradient(160deg,#fff3d6,var(--bg) 60%)}
+.hero p{margin:18px 0 28px;font-size:1.2rem;max-width:45ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+/* Image slider */
+.slider{position:relative;aspect-ratio:4/3;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 30px 60px #12355b33}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity 1s,transform 5s}
+.slide.on{opacity:1;transform:scale(1)}
+.slide svg,.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide span{position:absolute;left:16px;bottom:16px;background:#fff;padding:6px 16px;border-radius:30px;font-weight:600}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:12px;height:12px;border:0;border-radius:10px;background:#12355b44;cursor:pointer;transition:width .3s}
+.dots button.on{width:34px;background:var(--rose)}
+/* Moving ribbon */
+.ribbon{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:600}
+.ribbon div{display:inline-block;animation:move 25s linear infinite}
+@keyframes move{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border-top:6px solid var(--c);border-radius:8px 8px 28px 28px;padding:28px;box-shadow:0 8px 24px #12355b14;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.card i{font-style:normal;font-size:2.6rem;display:block}
+/* Branch network */
+.network{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.orbit{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto}
+.ring{position:absolute;inset:10%;border:2px dashed #ffffff66;border-radius:50%;animation:spin 40s linear infinite}
+.hub,.node{position:absolute;border-radius:50%;display:grid;place-items:center;text-align:center;transform:translate(-50%,-50%);font-weight:600;line-height:1.3}
+.hub{left:50%;top:50%;width:38%;aspect-ratio:1;background:var(--sun);color:var(--ink);animation:pulse 3s infinite}
+.node{width:23%;aspect-ratio:1;background:#fff;color:var(--ink);font-size:.85rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 22px #f2a00733}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));text-align:center;gap:20px;background:var(--sun)}
+.stats b{font-size:3rem;display:block;line-height:1.1}
+.collab{background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #b9c9da;border-radius:10px;font:1rem Mukta,sans-serif}
+footer{background:#0c2540;color:#dbe7f3;padding:50px 5vw 20px}
+footer small{display:block;border-top:1px solid #ffffff33;margin-top:30px;padding-top:16px}
+/* Reveal on scroll (only when JavaScript runs) */
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+@media(max-width:850px){
+ .hero,.network,.collab{grid-template-columns:1fr}
+ .logo{font-size:1.05rem}
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:16px 5vw}
+ nav.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header id="top">
+  <a href="#home" class="logo hi">समर्थ सेवा समूह संस्थान</a>
+  <button id="menu" aria-label="Open menu">☰</button>
+  <nav>
+    <a href="#services">Free services</a>
+    <a href="#branches">Our branches</a>
+    <a href="#collab">Collaborate</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1 class="hi">समर्थ सेवा समूह संस्थान</h1>
+    <p>One family of branches, serving villages and cities with free help for people who need it.</p>
+    <div class="actions">
+      <a class="btn" href="#collab">Partner with us</a>
+      <a class="btn alt" href="#services">See our free services</a>
+    </div>
+  </div>
+  <div>
+    <!-- To use real photos, replace each <svg> with <img src="photo.jpg" alt="..."> -->
+    <div class="slider">
+      <div class="slide on">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#ffe3a3"/><circle cx="200" cy="120" r="55" fill="#f2a007"/><path d="M0 210Q100 150 200 210T400 200V300H0Z" fill="#2f7d4f"/><path d="M60 225v-45l40-30 40 30v45zM270 230v-40l35-28 35 28v40z" fill="#c2255c"/><path d="M90 225v-25h20v25M295 230v-22h20v22" fill="#fff"/></svg>
+        <span>Village outreach</span>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#d7ecf7"/><path d="M70 130L200 55l130 75z" fill="#c2255c"/><rect x="90" y="130" width="220" height="130" fill="#fff"/><path d="M185 150h30v25h25v30h-25v25h-30v-25h-25v-30h25z" fill="#2f7d4f"/><rect y="260" width="400" height="40" fill="#12355b"/></svg>
+        <span>Health camps</span>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#fbe0ea"/><rect x="80" y="45" width="240" height="120" rx="8" fill="#12355b"/><text x="200" y="120" text-anchor="middle" font-size="42" fill="#fff">अ आ इ</text><g fill="#f2a007"><circle cx="100" cy="215" r="25"/><circle cx="200" cy="215" r="25"/><circle cx="300" cy="215" r="25"/></g><path d="M65 300q35-110 70 0zM165 300q35-110 70 0zM265 300q35-110 70 0z" fill="#2f7d4f"/></svg>
+        <span>Free learning</span>
+      </div>
+    </div>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div id="ribbon">Health&ensp;❋&ensp;Education&ensp;❋&ensp;Food support&ensp;❋&ensp;Women's skills&ensp;❋&ensp;Environment&ensp;❋&ensp;Blood donation&ensp;❋&ensp;</div></div>
+
+<section id="services">
+  <h2>Services we offer free of cost</h2>
+  <p class="lead">Open to village and city residents. Ask your nearest branch what is running this month.</p>
+  <div class="grid">
+    <article class="card reveal" style="--c:var(--rose)"><i>🩺</i><h3>Health camps</h3><p>Basic check-ups and health awareness sessions.</p></article>
+    <article class="card reveal" style="--c:var(--sun)"><i>📚</i><h3>Education support</h3><p>Evening classes and study material for children.</p></article>
+    <article class="card reveal" style="--c:var(--leaf)"><i>🍲</i><h3>Food distribution</h3><p>Meals and ration support for families in difficulty.</p></article>
+    <article class="card reveal" style="--c:var(--leaf)"><i>🧵</i><h3>Women's skill training</h3><p>Stitching and livelihood skills to help women earn.</p></article>
+    <article class="card reveal" style="--c:var(--rose)"><i>🩸</i><h3>Blood donation drives</h3><p>Connecting willing donors with people in need.</p></article>
+    <article class="card reveal" style="--c:var(--sun)"><i>🌳</i><h3>Tree plantation</h3><p>Greener streets and cleaner neighbourhoods.</p></article>
+  </div>
+</section>
+
+<section class="network" id="branches">
+  <div class="reveal">
+    <h2>One organisation, many branches</h2>
+    <p>Each branch works closely with its own community, while all of them share one purpose and support each other. Volunteers, ideas and resources move to wherever they are needed.</p>
+  </div>
+  <div class="orbit">
+    <div class="ring"></div>
+    <div class="hub hi">समर्थ<br>सेवा</div>
+    <div class="node" style="left:50%;top:10%">Village branches</div>
+    <div class="node" style="left:90%;top:50%">City branches</div>
+    <div class="node" style="left:50%;top:90%">Youth teams</div>
+    <div class="node" style="left:10%;top:50%">Women's groups</div>
+  </div>
+</section>
+
+<!-- SAMPLE NUMBERS: replace data-n with your real figures -->
+<section class="stats">
+  <div><b data-n="12">12</b>Branches</div>
+  <div><b data-n="350">350</b>Volunteers</div>
+  <div><b data-n="80">80</b>Camps held</div>
+  <div><b data-n="5000">5000</b>People reached</div>
+</section>
+
+<section class="collab" id="collab">
+  <div class="reveal">
+    <h2>Work with us</h2>
+    <p class="lead">NGOs, institutions, companies and individuals are welcome to connect with us.</p>
+    <p>🤝 Run a joint camp or drive<br>🎁 Donate material or sponsor an activity<br>🙋 Share volunteers and expertise</p>
+  </div>
+  <form id="form">
+    <input name="name" placeholder="Your name" aria-label="Your name" required>
+    <input name="org" placeholder="Organisation name" aria-label="Organisation name">
+    <input name="email" type="email" placeholder="Email address" aria-label="Email address" required>
+    <select name="type" aria-label="Type of collaboration">
+      <option>Joint activity</option><option>Sponsorship or donation</option><option>Volunteering</option>
+    </select>
+    <textarea name="msg" rows="4" placeholder="How would you like to work together?" aria-label="Message" required></textarea>
+    <button class="btn">Send by email</button>
+    <p role="status" id="status"></p>
+  </form>
+</section>
+
+<footer id="contact">
+  <div class="grid">
+    <div><h3 class="hi">समर्थ सेवा समूह संस्थान</h3><p>Service to people, together.</p></div>
+    <!-- DUMMY CONTACT DETAILS: change these -->
+    <div><h3>Contact</h3><p>📧 <a href="mailto:info@example.com">info@example.com</a><br>📞 +91 00000 00000<br>📍 123, Main Road, Your City, India</p></div>
+    <div><h3>Quick links</h3><p><a href="#services">Free services</a><br><a href="#branches">Our branches</a><br><a href="#collab">Collaborate</a></p></div>
+  </div>
+  <small>© <span id="year"></span> <span class="hi">समर्थ सेवा समूह संस्थान</span>. All rights reserved.</small>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Mobile menu and header shadow
+$('#menu').onclick = () => $('nav').classList.toggle('open');
+$$('nav a').forEach(a => a.onclick = () => $('nav').classList.remove('open'));
+addEventListener('scroll', () => $('header').classList.toggle('scrolled', scrollY > 10));
+
+// Image slider: changes every 4 seconds
+const slides = $$('.slide');
+let current = 0, timer;
+const dots = slides.map((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Show image ' + (i + 1));
+  b.onclick = () => show(i);
+  $('.dots').append(b);
+  return b;
+});
+function show(i) {
+  current = i;
+  slides.forEach((s, n) => s.classList.toggle('on', n === i));
+  dots.forEach((d, n) => d.classList.toggle('on', n === i));
+  clearTimeout(timer);
+  if (!calm) timer = setTimeout(() => show((i + 1) % slides.length), 4000);
+}
+show(0);
+
+// Duplicate ribbon text for a seamless loop
+$('#ribbon').innerHTML = $('#ribbon').innerHTML.repeat(4);
+
+// Count-up animation for numbers
+function countUp(el) {
+  const end = +el.dataset.n, start = performance.now();
+  (function step(now) {
+    const p = Math.min((now - start) / 1500, 1);
+    el.textContent = Math.round(end * Math.max(p, 0)).toLocaleString('en-IN') + '+';
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+// Run animations when elements come into view
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  if (e.target.dataset.n) countUp(e.target);
+  else e.target.classList.add('show');
+  io.unobserve(e.target);
+}), { threshold: .2 });
+$$('.reveal, [data-n]').forEach(el => io.observe(el));
+
+// Collaboration form: opens the visitor's email app (no server needed)
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const body = `Name: ${d.name}\nOrganisation: ${d.org}\nEmail: ${d.email}\n\n${d.msg}`;
+  location.href = `mailto:info@example.com?subject=${encodeURIComponent('Collaboration: ' + d.type)}&body=${encodeURIComponent(body)}`;
+  $('#status').textContent = 'Your email app should open. Press send there to reach us.';
+};
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
